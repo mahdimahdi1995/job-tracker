@@ -1,0 +1,15 @@
+<mat-toolbar color="primary">
+  <mat-icon>work</mat-icon>
+  <span class="app-title">Job Tracker</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/dashboard" routerLinkActive="nav-active">
+    <mat-icon>dashboard</mat-icon> Dashboard
+  </a>
+  <a mat-button routerLink="/applications" routerLinkActive="nav-active">
+    <mat-icon>list</mat-icon> Applications
+  </a>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet />
+</main>

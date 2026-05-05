@@ -1,0 +1,52 @@
+.loading-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.page-title {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: rgba(0,0,0,.6);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  text-align: center;
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: rgba(0,0,0,.54);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &.in-progress .stat-number { color: #2196f3; }
+  &.interviews .stat-number { color: #9c27b0; }
+  &.offers .stat-number { color: #4caf50; }
+}
+
+.chart-card {
+  max-width: 600px;
+  canvas { max-height: 320px; }
+}
+
+.empty-card {
+  text-align: center;
+  padding: 32px;
+  p { margin-bottom: 16px; color: rgba(0,0,0,.54); }
+}

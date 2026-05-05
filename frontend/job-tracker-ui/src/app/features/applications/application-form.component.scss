@@ -1,0 +1,15 @@
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 460px;
+  padding-top: 8px;
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+}

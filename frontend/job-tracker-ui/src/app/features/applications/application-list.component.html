@@ -1,0 +1,71 @@
+<div class="list-header">
+  <h1 class="page-title">Applications</h1>
+  <div class="controls">
+    <mat-form-field appearance="outline" class="status-filter">
+      <mat-label>Filter by Status</mat-label>
+      <mat-select [(ngModel)]="selectedStatus" (ngModelChange)="load()">
+        @for (opt of statusOptions; track opt.value) {
+          <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="openForm()">
+      <mat-icon>add</mat-icon> Add Application
+    </button>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="loading-container">
+    <mat-spinner diameter="48" />
+  </div>
+} @else if (dataSource.data.length === 0) {
+  <div class="empty-state">
+    <mat-icon>inbox</mat-icon>
+    <p>No applications found.</p>
+  </div>
+} @else {
+  <mat-table [dataSource]="dataSource" matSort class="applications-table">
+
+    <ng-container matColumnDef="companyName">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Company</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.companyName }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="jobTitle">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Job Title</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.jobTitle }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="applicationDate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Applied</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.applicationDate | date:'mediumDate' }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        <span class="status-chip" [style.background]="statusColor(row.status)">
+          {{ statusLabel(row.status) }}
+        </span>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        <button mat-icon-button (click)="openForm(row)" title="Edit">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="delete(row)" title="Delete">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="columns" />
+    <mat-row *matRowDef="let row; columns: columns" />
+  </mat-table>
+
+  <mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons />
+}

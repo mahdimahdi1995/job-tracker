@@ -1,0 +1,41 @@
+mat-toolbar {
+  background-color: var(--mat-sys-primary) !important;
+  color: var(--mat-sys-on-primary) !important;
+
+  a[mat-button] {
+    color: var(--mat-sys-on-primary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.85;
+    transition: opacity 0.15s;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.app-title {
+  margin-left: 8px;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.app-content {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-active {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--mat-sys-on-primary) !important;
+}
